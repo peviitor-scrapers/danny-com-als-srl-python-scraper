@@ -21,6 +21,22 @@ def test_query_solr_throws_on_http_error(mock_get):
         api.query_solr("3213771")
 
 
+def test_query_solr_404_no_jobs_is_zero_jobs(mock_get):
+    """A company with no jobs yet: the API answers 404 'No jobs for CIF ...'
+    (run 49358405077) -- that is zero jobs, not an error."""
+    mock_get.return_value.status_code = 404
+    mock_get.return_value.text = '{"error":"No jobs for CIF 03213771","code":404}'
+    result = api.query_solr("03213771")
+    assert result == {"numFound": 0, "docs": []}
+
+
+def test_query_solr_other_404_still_raises(mock_get):
+    mock_get.return_value.status_code = 404
+    mock_get.return_value.text = "Not Found"
+    with pytest.raises(RuntimeError, match="404"):
+        api.query_solr("3213771")
+
+
 def test_query_solr_missing_data_returns_empty(mock_get):
     mock_get.return_value.status_code = 200
     mock_get.return_value.json.return_value = {"success": False}
