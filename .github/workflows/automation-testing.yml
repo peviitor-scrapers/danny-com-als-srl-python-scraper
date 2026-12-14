@@ -64,17 +64,9 @@ jobs:
           DEFAULT_LOC=$(jq -r '.location[0]' scraper/config/company.json)
           SCRAPER_FILE=$(jq -r '.scraperFile' scraper/config/company.json)
 
-          jq -n \
-            --arg id "$CIF" \
-            --arg company "$LEGAL_NAME" \
-            --arg brand "$BRAND" \
-            --arg website "$WEBSITE" \
-            --arg career "$CAREER" \
-            --arg loc "$DEFAULT_LOC" \
-            --arg today "$TODAY" \
-            --arg scraperFile "$SCRAPER_FILE" \
-            '{id:$id,company:$company,brand:$brand,status:"activ",location:[$loc],website:[$website],career:[$career],lastScraped:$today,scraperFile:$scraperFile}' \
-            > company_data.json
+          # website/career are omitted when empty: `jq -r .website[0]` on []
+          # used to send the string "null", which the API rejects outright.
+          python3 -m scraper.company_payload > company_data.json
 
           echo "Upserting ${BRAND} (CIF: ${CIF}) via peviitor API..."
           curl -s -X PUT \

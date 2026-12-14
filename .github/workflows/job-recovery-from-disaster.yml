@@ -62,17 +62,9 @@ jobs:
 
           echo ""
           echo "=== Upserting fresh entry ==="
-          jq -n \
-            --arg id "$CIF" \
-            --arg company "$LEGAL_NAME" \
-            --arg brand "$BRAND" \
-            --arg website "$WEBSITE" \
-            --arg career "$CAREER" \
-            --arg loc "$DEFAULT_LOC" \
-            --arg today "$TODAY" \
-            --arg scraperFile "$SCRAPER_FILE" \
-            '{id:$id,company:$company,brand:$brand,status:"activ",location:[$loc],website:[$website],career:[$career],lastScraped:$today,scraperFile:$scraperFile}' \
-            > company_data.json
+          # website/career are omitted when empty: `jq -r .website[0]` on []
+          # used to send the string "null", which the API rejects outright.
+          python3 -m scraper.company_payload > company_data.json
 
           echo "Inserting:"
           cat company_data.json | jq .

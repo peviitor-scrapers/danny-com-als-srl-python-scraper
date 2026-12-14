@@ -14,6 +14,7 @@ import time
 from .anaf import search_anofm
 from .api import delete_job_by_url, delete_jobs_by_cif, query_solr, upsert_company, upsert_jobs
 from .company import validate_and_get_company
+from .company_payload import build_company_payload
 from .config import company_config, scraper_config
 from .jobrapid import search_jobrapid
 from .markdown_generator import generate_jobs_markdown
@@ -90,17 +91,11 @@ def main(root=None):
         return
 
     try:
-        upsert_company({
-            "id": company_cif,
-            "company": validated["company"],
-            "brand": company_config.get("brand"),
-            "status": "activ",
-            "location": [validated["address"]] if validated.get("address") else company_config["location"],
-            "website": company_config.get("website"),
-            "career": company_config.get("career"),
-            "scraperFile": company_config.get("scraperFile"),
-            "lastScraped": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
-        })
+        upsert_company(build_company_payload(
+            {**company_config, "id": company_cif},
+            company=validated["company"],
+            location=[validated["address"]] if validated.get("address") else None,
+        ))
     except Exception as err:
         print(f"Note: Could not upsert company: {err}")
 
