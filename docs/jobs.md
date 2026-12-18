@@ -7,9 +7,9 @@
 | CIF | 03213771 |
 | Brand | Danny Com Als |
 | Career | https://mediere.anofm.ro/app/module/mediere/jobs |
-| LastScraped | 2026-12-17 |
+| LastScraped | 2026-12-18 |
 
-## Jobs (2)
+## Jobs (1)
 
 ### LUCRATOR COMERCIAL
 
@@ -17,11 +17,5 @@
 - **Location**: DOBROESTI
 - **Status**: scraped
 
-### Lucrator Comercial
-
-- **URL**: [https://www.jobrapid.ro/locuri-de-munca/lucrator-comercial-in-pantelimon-1733087.html](https://www.jobrapid.ro/locuri-de-munca/lucrator-comercial-in-pantelimon-1733087.html)
-- **Location**: Pantelimon
-- **Status**: scraped
-
 ---
-_Generated at 2026-12-17T11:59:53Z_
+_Generated at 2026-12-18T11:42:44Z_
