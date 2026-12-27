@@ -7,15 +7,11 @@
 | CIF | 03213771 |
 | Brand | Danny Com Als |
 | Career | https://mediere.anofm.ro/app/module/mediere/jobs |
-| LastScraped | 2026-12-26 |
+| LastScraped | 2026-12-27 |
 
-## Jobs (1)
+## Jobs (0)
 
-### LUCRATOR COMERCIAL
-
-- **URL**: [https://mediere.anofm.ro/app/module/mediere/job/3447493](https://mediere.anofm.ro/app/module/mediere/job/3447493)
-- **Location**: DOBROESTI
-- **Status**: scraped
+_No jobs found._
 
 ---
-_Generated at 2026-12-26T12:02:11Z_
+_Generated at 2026-12-27T12:16:14Z_
